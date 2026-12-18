@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 
-# Optional: Sitemap once you have a public domain
-# Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
+# Crawling stays allowed so Google can read the page's meta robots
+# (noindex, follow). Do not add this landing page to a sitemap.
+

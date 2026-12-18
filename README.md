@@ -10,24 +10,20 @@ Minimal Polish affiliate comparison page for the VPN niche. Static HTML/CSS — 
 |------|---------|
 | `index.html` | Polish landing: disclosure, comparison table, CTAs |
 | `style.css` | Simple responsive styles |
-| `config.js` | Placeholder Admitad URL map (swap real links here) |
-| `links.json` | Documented placeholder IDs for parent/agent |
-| `robots.txt` | Allow crawling |
+| `config.js` | Live Admitad URL map (no `#admitad-` placeholders) |
+| `links.json` | Documented affiliate URLs and official provider sites |
+| `robots.txt` | Allows crawling; the page itself sends `noindex, follow` |
 | `favicon.svg` | Optional icon |
 | `VERIFY.txt` / `admitad-verify.html` | Stubs for Admitad domain verification |
 | `README.md` | This file |
 
-## Placeholder affiliate link IDs
+## Links
 
-Replace these with real Admitad tracking URLs later (do **not** invent URLs):
+Five Admitad programs (WPS Office, Wondershare, ProHoster, PureVPN, AdGuard VPN) use live tracking URLs in `index.html` and `config.js`, with `rel="sponsored noopener"`.
 
-- `#admitad-nordvpn`
-- `#admitad-surfshark`
-- `#admitad-protonvpn`
-- `#admitad-expressvpn`
-- `#admitad-mullvad`
+NordVPN, Surfshark, Proton VPN, ExpressVPN and Mullvad have no Admitad offer in this build. Their links go to the official provider websites and are **not** labeled as affiliate (`rel="noopener"` only). Do not restore `#admitad-…` anchors.
 
-Update either the `href` attributes in `index.html`, or the values in `config.js` / `links.json`.
+When a real Admitad URL exists, paste it from the publisher panel — do not invent tracking URLs. Update `index.html`, `config.js` and `links.json` together, and only then label the control "(afiliacja)".
 
 ## Local preview
 
@@ -78,7 +74,8 @@ Requires `npx netlify-cli login` or `NETLIFY_AUTH_TOKEN`.
 
 - Top disclosure (PL): affiliate / advertising notice.
 - No fake “#1 guaranteed” rankings; alphabetical/popularity presentation.
-- No invented Admitad links; placeholders only.
+- No invented Admitad links. Providers without an Admitad offer link to the official website and are not labeled as affiliate.
+- The landing page sends `noindex, follow` and canonicalizes to `https://ye57y.github.io/`. `robots.txt` still allows crawling so Google can see the `noindex` tag.
 - No trackers / analytics in this build; GDPR-lite footer.
 - Replace contact e-mail in the footer before going live.
 - Confirm each VPN offer exists in your Admitad catalog before enabling a CTA.
